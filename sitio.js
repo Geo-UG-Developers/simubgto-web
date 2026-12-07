@@ -93,7 +93,7 @@ mostrarMes(hoy.getMonth(), false);
 // ---------------------------------------------------------------- cifras del año
 // Los números cuentan hacia arriba una sola vez, cuando aparecen en pantalla.
 function contar(el, fin) {
-  if (sinMovimiento || !fin) { el.textContent = num(fin); return; }
+  if (sinMovimiento || !fin || document.hidden) { el.textContent = num(fin); return; }   // en pestaña oculta no corre la animación
   const t0 = performance.now(), dur = 900;
   const paso = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - (1 - p) ** 3;
     el.textContent = num(Math.round(fin * e)); if (p < 1) requestAnimationFrame(paso); };
@@ -199,7 +199,7 @@ async function info() {
   const ns = i?.necesidades ?? [];
   if (ns.length) $('necesidades').innerHTML = ns.map((n) => `<li><span>${esc(n.articulo)}${n.cantidad ? ` <span class="nota">(${esc(n.cantidad)})</span>` : ''}</span>${n.urgente ? '<em>Urgente</em>' : ''}</li>`).join('');
   // noticias
-  const nt = (i?.noticias ?? []).slice(0, 3);
+  const nt = [...(i?.noticias ?? [])].sort((a, b) => String(b.publicada_en).localeCompare(String(a.publicada_en))).slice(0, 3);
   if (nt.length) {
     $('lista-noticias').innerHTML = nt.map((n) => { const f = new Date(n.publicada_en);
       return `<li><time datetime="${esc(n.publicada_en)}">${f.toLocaleDateString('es-MX', { timeZone: ZONA, day: 'numeric', month: 'short', year: 'numeric' })}</time>
