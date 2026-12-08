@@ -166,6 +166,7 @@ function nosotros(cfg) {
   const m = /^\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*$/.exec(String(st.coordenadas ?? ''));
   if (m) {
     const [la, lo] = [Number(m[1]), Number(m[2])], d = 0.004;
+    $('mapa').hidden = false;
     $('mapa').innerHTML = `<iframe title="Ubicación de la estación de SIMUB" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=${lo - d}%2C${la - d / 1.6}%2C${lo + d}%2C${la + d / 1.6}&amp;layer=mapnik&amp;marker=${la}%2C${lo}"></iframe>
       <figcaption><a class="enlace-flecha" href="https://www.google.com/maps/dir/?api=1&amp;destination=${la},${lo}" target="_blank" rel="noopener">Cómo llegar</a></figcaption>`;
   }
